@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heroes | HeroHub</title>
+    <link rel="stylesheet" href="heroes.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            HEROHUB
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="heroes.html" class="active">Heroes</a>
+                <a href="heroes.html?universe=Marvel">Marvel</a>
+                <a href="heroes.html?universe=DC">DC</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <p>THE ULTIMATE COLLECTION</p>
+
+        <h1>
+            EXPLORE
+            <span>HEROES</span>
+        </h1>
+
+        <p class="subtitle">
+            Discover the origins, powers and stories behind
+            your favorite Marvel and DC superheroes.
+            </p>
+        </header>
+
+    <section class="controls">
+        <div class="search-box">
+            <span aria-hidden="true">&#128269;</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search heroes..."
+                aria-label="Search heroes"
+            >
+        </div>
+
+        <div class="filters" aria-label="Filter heroes by universe">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="Marvel">Marvel</button>
+            <button class="filter" data-filter="DC">DC</button>
+            <button class="filter" data-filter="favorites">Favorites</button>
+        </div>
+
+        <label class="sort-control">
+            Sort by
+            <select id="sortSelect">
+                <option value="name">Name</option>
+                <option value="power">Power level</option>
+            </select>
+        </label>
+    </section>
+
+    <main class="heroes-page">
+        <div id="heroGrid" class="hero-grid" aria-label="Hero directory"></div>
+
+        <div id="noResults" class="no-results" hidden>
+            <h2>No Heroes Found</h2>
+            <p>Try searching for another superhero.</p>
+        </div>
+
+        <section class="compare-section" aria-labelledby="compareTitle">
+            <h2 id="compareTitle">Compare Heroes</h2>
+            <div class="compare-controls">
+                <label>First hero <select id="compareHeroOne"></select></label>
+                <label>Second hero <select id="compareHeroTwo"></select></label>
+                <button id="compareButton" class="compare-btn" type="button">Compare</button>
+            </div>
+            <div id="comparisonResult" class="comparison-result"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HeroHub - Superhero Encyclopedia</p>
+    </footer>
+
+    <script src="hero.js"></script>
+    <script src="heroes.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hero Profile | HeroHub</title>
+
+    <link rel="stylesheet" href="hero.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            HEROHUB
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="heroes.html">Heroes</a>
+                <a href="heroes.html?universe=Marvel">Marvel</a>
+                <a href="heroes.html?universe=DC">DC</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Back Button -->
+    <div class="back-container">
+        <a href="index.html" class="back-btn">
+            ← Back to Heroes
+        </a>
+    </div>
+
+
+    <!-- Hero Profile -->
+    <main class="profile">
+
+        <!-- Hero Header -->
+        <section class="profile-header">
+
+            <div class="profile-image">
+                <img id="heroImage" src="" alt="Hero">
+            </div>
+
+            <div class="profile-info">
+
+                <p id="heroUniverse" class="universe">
+                    DC COMICS
+                </p>
+
+                <h1 id="heroName">
+                    Batman
+                </h1>
+
+                <h2 id="heroRealName">
+                    Bruce Wayne
+                </h2>
+
+                <p id="heroTagline" class="tagline">
+                    The Dark Knight
+                </p>
+
+                <button id="favoriteButton" class="favorite-btn" type="button">
+                    ☆ Add to Favorites
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Basic Information -->
+        <section class="info-section">
+
+            <h2>Basic Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <span>Real Name</span>
+                    <strong id="realName">-</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Universe</span>
+                    <strong id="universe">-</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>First Appearance</span>
+                    <strong id="firstAppearance">-</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Created By</span>
+                    <strong id="creator">-</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Origin -->
+        <section class="content-section">
+
+            <h2>Origin Story</h2>
+
+            <p id="origin">
+                Loading...
+            </p>
+
+        </section>
+
+<!-- =====================================================
+     API INFORMATION
+===================================================== -->
+
+<section class="api-section">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            SUPERHERO DATABASE
+        </span>
+
+        <h2>
+            Additional Information
+        </h2>
+
+        <p>
+            Extended information from the HeroHub
+            superhero database.
+        </p>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div id="apiLoading" class="api-loading">
+
+        <div class="loading-spinner"></div>
+
+        <p>
+            Loading superhero information...
+        </p>
+
+    </div>
+
+
+    <!-- Error -->
+
+    <div id="apiError" class="api-error">
+
+        <p>
+            Additional information is currently
+            unavailable.
+        </p>
+
+    </div>
+
+
+    <!-- API CONTENT -->
+
+    <div id="apiContent" class="api-content">
+
+
+        <!-- BIOGRAPHY -->
+
+        <div class="api-card">
+
+            <h3>📖 Biography</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Full Name</span>
+                    <strong id="apiFullName">—</strong>
+                </div>
+
+                <div>
+                    <span>Alter Egos</span>
+                    <strong id="apiAlterEgos">—</strong>
+                </div>
+
+                <div>
+                    <span>Aliases</span>
+                    <strong id="apiAliases">—</strong>
+                </div>
+
+                <div>
+                    <span>Place of Birth</span>
+                    <strong id="apiBirthplace">—</strong>
+                </div>
+
+                <div>
+                    <span>First Appearance</span>
+                    <strong id="apiFirstAppearance">—</strong>
+                </div>
+
+                <div>
+                    <span>Publisher</span>
+                    <strong id="apiPublisher">—</strong>
+                </div>
+
+                <div>
+                    <span>Alignment</span>
+                    <strong id="apiAlignment">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- APPEARANCE -->
+
+        <div class="api-card">
+
+            <h3>👤 Appearance</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Gender</span>
+                    <strong id="apiGender">—</strong>
+                </div>
+
+                <div>
+                    <span>Race</span>
+                    <strong id="apiRace">—</strong>
+                </div>
+
+                <div>
+                    <span>Height</span>
+                    <strong id="apiHeight">—</strong>
+                </div>
+
+                <div>
+                    <span>Weight</span>
+                    <strong id="apiWeight">—</strong>
+                </div>
+
+                <div>
+                    <span>Eye Color</span>
+                    <strong id="apiEyes">—</strong>
+                </div>
+
+                <div>
+                    <span>Hair Color</span>
+                    <strong id="apiHair">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WORK -->
+
+        <div class="api-card">
+
+            <h3>💼 Work</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Occupation</span>
+                    <strong id="apiOccupation">—</strong>
+                </div>
+
+                <div>
+                    <span>Base</span>
+                    <strong id="apiBase">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONNECTIONS -->
+
+        <div class="api-card">
+
+            <h3>👥 Connections</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Group Affiliation</span>
+                    <strong id="apiGroups">—</strong>
+                </div>
+
+                <div>
+                    <span>Relatives</span>
+                    <strong id="apiRelatives">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+        <!-- Powers -->
+        <section class="content-section">
+
+            <h2>⚡ Powers & Abilities</h2>
+
+            <div id="powers" class="tag-container"></div>
+
+        </section>
+
+
+        <!-- Weaknesses -->
+        <section class="content-section">
+
+            <h2>💀 Weaknesses</h2>
+
+            <ul id="weaknesses"></ul>
+
+        </section>
+
+
+        <!-- Equipment -->
+        <section class="content-section">
+
+            <h2>🛠 Equipment</h2>
+
+            <div id="equipment" class="tag-container"></div>
+
+        </section>
+
+
+        <!-- Power Level -->
+        <section class="content-section">
+
+            <h2>⚡ Power Level</h2>
+
+            <div class="power-stats">
+
+                <div class="power-stat">
+                    <div class="stat-header">
+                        <span>Strength</span>
+                        <strong id="strengthValue">0</strong>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="strengthBar" class="stat-fill"></div>
+                    </div>
+                </div>
+
+                <div class="power-stat">
+                    <div class="stat-header">
+                        <span>Speed</span>
+                        <strong id="speedValue">0</strong>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="speedBar" class="stat-fill"></div>
+                    </div>
+                </div>
+
+                <div class="power-stat">
+                    <div class="stat-header">
+                        <span>Intelligence</span>
+                        <strong id="intelligenceValue">0</strong>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="intelligenceBar" class="stat-fill"></div>
+                    </div>
+                </div>
+
+                <div class="power-stat">
+                    <div class="stat-header">
+                        <span>Durability</span>
+                        <strong id="durabilityValue">0</strong>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="durabilityBar" class="stat-fill"></div>
+                    </div>
+                </div>
+
+                <div class="power-stat">
+                    <div class="stat-header">
+                        <span>Combat</span>
+                        <strong id="combatValue">0</strong>
+                    </div>
+                    <div class="stat-bar">
+                        <div id="combatBar" class="stat-fill"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Movies -->
+        <section class="content-section">
+
+            <h2>🎬 Movies &amp; Appearances</h2>
+
+            <div id="movies" class="movie-list"></div>
+
+        </section>
+
+
+        <!-- Comics -->
+        <section class="content-section">
+
+            <h2>📚 Famous Comics</h2>
+
+            <div id="comics" class="comic-list"></div>
+
+        </section>
+
+        <section class="api-section">
+
+    <div class="section-heading">
+        <span class="section-label">SUPERHERO DATABASE</span>
+
+        <h2>Additional Information</h2>
+
+        <p>
+            Extended information about this superhero.
+        </p>
+    </div>
+
+    <!-- Loading -->
+    <div id="apiLoading" class="api-loading">
+        <div class="loading-spinner"></div>
+        <p>Loading superhero information...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="apiError" class="api-error">
+        <p>Additional information is currently unavailable.</p>
+    </div>
+
+    <!-- API DATA -->
+    <div id="apiContent" class="api-content">
+
+        <!-- Biography -->
+        <div class="api-card">
+
+            <h3>📖 Biography</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Full Name</span>
+                    <strong id="apiFullName">—</strong>
+                </div>
+
+                <div>
+                    <span>Alter Egos</span>
+                    <strong id="apiAlterEgos">—</strong>
+                </div>
+
+                <div>
+                    <span>Aliases</span>
+                    <strong id="apiAliases">—</strong>
+                </div>
+
+                <div>
+                    <span>Place of Birth</span>
+                    <strong id="apiBirthplace">—</strong>
+                </div>
+
+                <div>
+                    <span>First Appearance</span>
+                    <strong id="apiFirstAppearance">—</strong>
+                </div>
+
+                <div>
+                    <span>Publisher</span>
+                    <strong id="apiPublisher">—</strong>
+                </div>
+
+                <div>
+                    <span>Alignment</span>
+                    <strong id="apiAlignment">—</strong>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Appearance -->
+        <div class="api-card">
+
+            <h3>👤 Appearance</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Gender</span>
+                    <strong id="apiGender">—</strong>
+                </div>
+
+                <div>
+                    <span>Race</span>
+                    <strong id="apiRace">—</strong>
+                </div>
+
+                <div>
+                    <span>Height</span>
+                    <strong id="apiHeight">—</strong>
+                </div>
+
+                <div>
+                    <span>Weight</span>
+                    <strong id="apiWeight">—</strong>
+                </div>
+
+                <div>
+                    <span>Eye Color</span>
+                    <strong id="apiEyes">—</strong>
+                </div>
+
+                <div>
+                    <span>Hair Color</span>
+                    <strong id="apiHair">—</strong>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Powerstats -->
+        <div class="api-card">
+
+            <h3>⚡ API Powerstats</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Strength</span>
+                    <strong id="apiApiStrength">—</strong>
+                </div>
+
+                <div>
+                    <span>Speed</span>
+                    <strong id="apiApiSpeed">—</strong>
+                </div>
+
+                <div>
+                    <span>Intelligence</span>
+                    <strong id="apiApiIntelligence">—</strong>
+                </div>
+
+                <div>
+                    <span>Durability</span>
+                    <strong id="apiApiDurability">—</strong>
+                </div>
+
+                <div>
+                    <span>Combat</span>
+                    <strong id="apiApiCombat">—</strong>
+                </div>
+
+                <div>
+                    <span>Power</span>
+                    <strong id="apiPower">—</strong>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Work -->
+        <div class="api-card">
+
+            <h3>💼 Work</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Occupation</span>
+                    <strong id="apiOccupation">—</strong>
+                </div>
+
+                <div>
+                    <span>Base</span>
+                    <strong id="apiBase">—</strong>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Connections -->
+        <div class="api-card">
+
+            <h3>👥 Connections</h3>
+
+            <div class="api-grid">
+
+                <div>
+                    <span>Group Affiliation</span>
+                    <strong id="apiGroups">—</strong>
+                </div>
+
+                <div>
+                    <span>Relatives</span>
+                    <strong id="apiRelatives">—</strong>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Allies -->
+        <section class="content-section">
+
+            <h2>🤝 Allies</h2>
+
+            <div id="allies" class="tag-container"></div>
+
+        </section>
+
+
+        <!-- Enemies -->
+        <section class="content-section">
+
+            <h2>☠ Enemies</h2>
+
+            <div id="enemies" class="tag-container"></div>
+
+        </section>
+
+
+        <!-- Related Heroes -->
+        <section class="content-section">
+
+            <h2>Related Heroes</h2>
+
+            <div id="relatedHeroes" class="related-heroes"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 HeroVerse — Superhero Encyclopedia</p>
+    </footer>
+
+
+<script src="api.js"></script>
+<script src="hero.js"></script>
+
+</body>
+
+</html>
